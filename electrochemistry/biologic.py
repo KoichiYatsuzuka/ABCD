@@ -38,7 +38,7 @@ def biologic_file_info(file_path)->BiologicFileInfo:
 	return BiologicFileInfo(num_skip_lines, num_skip_lines)
 
 @dataclass(frozen=True)
-class BioLogicVoltammogramData(do.DataFile):
+class BioLogicVoltammogramData(do.DataFile[Voltammogram]):
 
 	_data: do.DataArray[Voltammogram]
 
