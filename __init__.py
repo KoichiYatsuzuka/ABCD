@@ -1,10 +1,10 @@
 """
-### data_handlers
+## ABCD: Analytical Bench for Chemical Data
 
 測定データを扱うクラス群のパッケージ。
 基本となる物理量・配列・データオブジェクトのクラスをここから直接 import できる。
 
-    from modules.data_handlers import Quantity, QArray, DataSeriese
+    from ABCD import Quantity, QArray, DataSeriese
 
 公開クラス:
     quantity.py
