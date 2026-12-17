@@ -390,8 +390,8 @@ class DataFile(Generic[T], metaclass=abc.ABCMeta):
                 print(type(key))
                 return self._data[key]
 
-    def map(self, function: function, *args, **kwargs)->Self:
+    def map(self, function: Callable, *args, **kwargs)->Self:
         members = vars(self)
-        members["_data"] = self._data.map(function, *args, **kwargs)
+        members["_data"] = self._data.map(Callable, *args, **kwargs)
 
         return type(self)(**members)
