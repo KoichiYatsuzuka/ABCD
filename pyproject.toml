@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]  # 77 is the first version that accepts license = "<SPDX ID>"
+build-backend = "setuptools.build_meta"
+
+[project]
+# Required
+name = "ABCD"
+version = "0.1.0"
+
+# Needed for the installed package to run
+requires-python = ">=3.12"  # typing.override
+dependencies = [
+    "matplotlib>=3.9.0",
+    "numpy>=2.0.0",
+    "pandas>=2.2.2",
+    "scipy>=1.13.1",
+    "xarray>=2024.6.0",
+]
+
+# Recommended
+description = "Analytical Bench for Chemical Data: typed containers and file loaders for measurement data"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Koichi Yatsuzuka", email = "koichi.yatsuzuka.work@gmail.com" }]
+
+[project.urls]
+Repository = "https://github.com/KoichiYatsuzuka/ABCD"
+
+[tool.setuptools]
+# The repository root itself is the ABCD package, so automatic discovery does not work.
+# Add every new subpackage here, or it is left out of the installed package.
+packages = [
+    "ABCD",
+    "ABCD.Raman",
+    "ABCD.UV_vis",
+    "ABCD.XAS",
+    "ABCD.XRD",
+    "ABCD.electrochemistry",
+    "ABCD.photoelectron",
+    "ABCD.photoelectron.JEOL",
+    "ABCD.photoelectron.VersaProbe",
+]
+package-dir = { "ABCD" = "." }
