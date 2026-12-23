@@ -82,18 +82,19 @@ class BiologicEISData(do.DataFile[ec.EIS]):
 
 		# preparing to slice CVs
 		cycle_border_list = [0]
-		for i in range(0, df["cycle number"].size-2):
+		for i in range(0, df["cycle number"].size-1):
 			if df["cycle number"][i] != df["cycle number"][i+1]:
 				cycle_border_list.append(i+1)
-		cycle_border_list.append(len(df["cycle number"])-1)
+		cycle_border_list.append(len(df["cycle number"]))
 
+		# "end" is exclusive, as in python slices
 		CycleRange = namedtuple("Cyclerange", ["begin", "end"])
 		cycle_range_list: list[CycleRange] = []
 		for i in range(len(cycle_border_list)-1):
 			cycle_range_list.append(
-				CycleRange(cycle_border_list[i], cycle_border_list[i+1]-1)
+				CycleRange(cycle_border_list[i], cycle_border_list[i+1])
 				)
-			
+
 		eis_list = []
 
 		for i, cycle_range in enumerate (cycle_range_list):
@@ -153,7 +154,8 @@ class BiologicCAData(do.DataFile[ec.ChronoAmperogram]):
 		starts_indexes = np.append(0, ends_indexes+1)"""
 		starts_indexes = np.append(0, np.where(df["Ns changes"].values == 1))
 		#print(starts_indexes)
-		ends_indexes = np.append(starts_indexes[1:]-1, len(df["Ns changes"].values))
+		# "end" is exclusive, as in python slices
+		ends_indexes = np.append(starts_indexes[1:], len(df["Ns changes"].values))
 		#print(ends_indexes)
 
 		CycleRange = namedtuple("Cyclerange", ["begin", "end"])
@@ -173,7 +175,7 @@ class BiologicCAData(do.DataFile[ec.ChronoAmperogram]):
 					_time = cmn.TimeArray(np.array(df["time/s"][cycle_range.begin:cycle_range.end])),
 					_potential = ec.PotentialArray(np.array(df["Ewe/V"][cycle_range.begin:cycle_range.end])),
 					_current = ec.CurrentArray(np.array(df["<I>/mA"][cycle_range.begin:cycle_range.end]))/1000, # mA->A
-					_other_data = df.drop(columns=['time/s', 'Ewe/V', '<I>/mA'])
+					_other_data = df.drop(columns=['time/s', 'Ewe/V', '<I>/mA'])[cycle_range.begin:cycle_range.end].reset_index(drop=True)
 				)
 			)
 		return BiologicCAData(
@@ -205,7 +207,8 @@ class BiologicCPData(do.DataFile[ec.ChronoPotentiogram]):
 		#ends_indexes = np.append(np.where(delta_Ns == -1), [len(df["cycle number"].values)]) #-1が入っているところはそのcycleが終わるところ + データの一番最後
 		starts_indexes = np.append(0, np.where(df["Ns changes"].values == 1))
 		#starts_indexes = np.append(0, ends_indexes+1)
-		ends_indexes = np.append(starts_indexes[1:]-1, len(df["Ns changes"].values))
+		# "end" is exclusive, as in python slices
+		ends_indexes = np.append(starts_indexes[1:], len(df["Ns changes"].values))
 
 		CycleRange = namedtuple("Cyclerange", ["begin", "end"])
 		cycle_range_list: list[CycleRange] = []
@@ -225,7 +228,7 @@ class BiologicCPData(do.DataFile[ec.ChronoPotentiogram]):
 					_potential = ec.PotentialArray(np.array(df["<Ewe/V>"][cycle_range.begin:cycle_range.end])),
 					#_potential_CE = ec.PotentialArray(np.array(df["<Ece>/V"][cycle_range.begin:cycle_range.end])),
 					_current = ec.CurrentArray(np.array(df["I/mA"][cycle_range.begin:cycle_range.end]))/1000, # mA->A
-					_other_data = df.drop(["time/s", "<Ewe/V>", "I/mA"], axis=1)
+					_other_data = df.drop(["time/s", "<Ewe/V>", "I/mA"], axis=1)[cycle_range.begin:cycle_range.end].reset_index(drop=True)
 				)
 			)
 		return BiologicCPData(
@@ -254,16 +257,17 @@ def load_biologic_CV(
 
 	# preparing to slice CVs
 	cycle_border_list = [0]
-	for i in range(0, df["cycle number"].size-2):
+	for i in range(0, df["cycle number"].size-1):
 		if df["cycle number"][i] != df["cycle number"][i+1]:
 			cycle_border_list.append(i+1)
-	cycle_border_list.append(len(df["cycle number"])-1)
+	cycle_border_list.append(len(df["cycle number"]))
 
+	# "end" is exclusive, as in python slices
 	CycleRange = namedtuple("Cyclerange", ["begin", "end"])
 	cycle_range_list: list[CycleRange] = []
 	for i in range(len(cycle_border_list)-1):
 		cycle_range_list.append(
-			CycleRange(cycle_border_list[i], cycle_border_list[i+1]-1)
+			CycleRange(cycle_border_list[i], cycle_border_list[i+1])
 			)
 
 	# slicing

@@ -199,7 +199,7 @@ class Voltammogram(do.DataSeriese[Potential, Current]):
     def current(self):
         return self._current
     
-    _RE: Optional[ReferenceElectrode]
+    _RE: ReferenceElectrode
     @property
     def reference_electrode(self):
         return self._RE
@@ -403,11 +403,10 @@ class Voltammogram(do.DataSeriese[Potential, Current]):
     @cmn.immutator
     def convert_potential_reference(
             self, 
-            RE_before: ReferenceElectrode, 
             RE_after: ReferenceElectrode):
         """
         """
-        RE_diff = RE_after-RE_before
+        RE_diff = RE_after-self._RE
         new_voltammogram = Voltammogram(
             _potential = self.potential-RE_diff,
             _current = self.current,

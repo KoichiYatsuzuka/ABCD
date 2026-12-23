@@ -19,6 +19,7 @@ def read_XRD_data(file_path: str, sep: Literal[" ", ","]=" ")->Optional[xrd.XRDP
     intensity_array = raw_df["intensity"].values
 
     converted_columns = xrd.XRDPattern(
+        file_path,
         two_theta_array,
         intensity_array
     )
